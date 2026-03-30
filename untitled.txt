@@ -1,0 +1,440 @@
+Linux commands:
+history – shows previously executed commands Example: history
+
+pwd – shows current working directory Example: pwd
+
+ls – lists files and directories Example: ls
+
+ls -a – lists all files including hidden files Example: ls -a
+
+ls -l – detailed file list Example: ls -l
+
+cd – changes directory Example: cd Documents
+
+cd .. – moves one directory up Example: cd ..
+
+mkdir – creates a directory Example: mkdir test
+
+mkdir -p – creates nested directories Example: mkdir -p OS/LAB/Week1
+
+rmdir – removes empty directory Example: rmdir oldfolder
+
+touch – creates an empty file Example: touch file.txt
+
+echo – writes text to terminal or file Example: echo “Hello Linux” >
+file.txt
+
+cat – displays file content Example: cat file.txt
+
+nano – opens file in editor Example: nano file.txt
+
+vi – opens file in vi editor Example: vi file.txt
+
+cp – copies files Example: cp file1.txt file2.txt
+
+cp -r – copies directory Example: cp -r folder1 folder2
+
+mv – moves or renames file Example: mv old.txt new.txt
+
+rm – deletes file Example: rm file.txt
+
+rm -r – deletes directory with contents Example: rm -r foldername
+
+grep – searches text in file Example: grep Linux file.txt
+
+wc – counts lines, words, characters Example: wc file.txt
+
+chmod – changes file permissions Example: chmod 600 file.txt
+
+chown – changes file owner Example: sudo chown user file.txt
+
+date – shows system date and time Example: date
+
+uname – shows system information Example: uname -a
+
+df – shows disk space usage Example: df -h
+
+du – shows directory size Example: du -sh Documents
+
+ps – shows running processes Example: ps
+
+top – displays live system processes Example: top
+
+kill – terminates a process Example: kill 1234
+
+ping – checks network connectivity Example: ping google.com
+
+hostname – shows system hostname Example: hostname
+
+hostname -i – shows IP address Example: hostname -i
+
+ip – shows network interfaces Example: ip a
+
+wget – downloads file from internet Example: wget
+https://example.com/file.zip
+
+sudo – runs command with admin privileges Example: sudo apt update
+
+-   – wildcard for multiple files Example: ls *.txt
+
+? – wildcard for single character Example: ls file?.txt
+
+[] – wildcard for range of characters Example: ls test[123].txt
+Navigation Commands
+pwd – Shows current directory path (Example: pwd)
+ls – Lists files and directories (Example: ls)
+ls -l – Detailed list (Example: ls -l)
+ls -a – Shows hidden files (Example: ls -a)
+ls -lh – Human-readable sizes (Example: ls -lh)
+ls -lt – Sort by time (Example: ls -lt)
+cd – Changes directory (Example: cd Documents)
+
+File &amp; Directory Management
+mkdir – Creates a new directory (Example: mkdir myFolder)
+mkdir -p – Creates nested directories (Example: mkdir -p A/B/C)
+touch – Creates empty file (Example: touch file.txt)
+rmdir – Removes empty directory (Example: rmdir myFolder)
+rm – Deletes file (Example: rm file.txt)
+rm -r – Deletes directory recursively (Example: rm -r folder/)
+rm -f – Force delete (Example: rm -f file.txt)
+cp – Copies files (Example: cp file.txt backup.txt)
+cp -r – Copies directories (Example: cp -r dir1 dir2)
+mv – Moves/renames file (Example: mv file.txt new.txt)
+file – Shows file type (Example: file file.txt)
+stat – Shows detailed info (Example: stat file.txt)
+
+File Viewing &amp; Text Handling
+cat – Displays content (Example: cat file.txt)
+
+less – Page view (Example: less file.txt)
+more – Page view (Example: more file.txt)
+head – First lines (Example: head -n 5 file.txt)
+tail – Last lines (Example: tail -n 5 file.txt)
+tail -f – Real-time monitoring (Example: tail -f log.txt)
+wc – Counts content (Example: wc file.txt)
+sort – Sorts lines (Example: sort file.txt)
+uniq – Removes duplicates (Example: uniq file.txt)
+
+Permissions
+chmod – Change permissions (Example: chmod 755 script.sh)
+chown – Change owner (Example: chown user file.txt)
+chgrp – Change group (Example: chgrp group file.txt)
+
+Searching
+find – Search files (Example: find . -name file.txt)
+grep – Search text (Example: grep &quot;error&quot; file.txt)
+
+Date &amp; Time
+date – Show date/time (Example: date)
+cal – Show calendar (Example: cal)
+uptime – System running time (Example: uptime)
+
+System, CPU &amp; Disk Info
+uname -a – System details (Example: uname -a)
+lscpu – CPU info (Example: lscpu)
+top – Process usage (Example: top)
+htop – Interactive viewer (Example: htop)
+
+free -h – Memory usage (Example: free -h)
+df -h – Disk usage (Example: df -h)
+df -i – Inode usage (Example: df -i)
+du -h – File size (Example: du -h)
+du -sh – Folder size (Example: du -sh folder/)
+
+Process Management
+ps – Running processes (Example: ps aux)
+kill – Stop process (Example: kill 1234)
+killall – Stop by name (Example: killall firefox)
+
+Networking
+ping – Check connectivity (Example: ping google.com)
+ip a – IP info (Example: ip a)
+netstat – Network connections (Example: netstat -tuln)
+
+Package Management
+apt update – Update list (Example: sudo apt update)
+apt upgrade – Upgrade packages (Example: sudo apt upgrade)
+apt install – Install package (Example: sudo apt install git)
+apt remove – Remove package (Example: sudo apt remove git)
+
+Compression &amp; Archiving
+tar -cvf – Create archive (Example: tar -cvf file.tar folder/)
+tar -xvf – Extract archive (Example: tar -xvf file.tar)
+tar -czvf – Create compressed archive (Example: tar -czvf file.tar.gz folder/)
+tar -xzvf – Extract compressed archive (Example: tar -xzvf file.tar.gz)
+zip – Compress file (Example: zip file.zip file.txt)
+
+zip -r – Compress folder (Example: zip -r folder.zip folder/)
+unzip – Extract zip (Example: unzip file.zip)
+
+Terminal Utilities
+clear – Clear screen (Example: clear)
+history – Command history (Example: history)
+echo – Print text (Example: echo &quot;Hello&quot;)
+man – Manual (Example: man ls)
+
+
+
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <string.h>
+#include <ctype.h>
+
+
+read and write using file
+File 1:
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+#include <string.h>
+
+int main() {
+    int res;
+    char buffer[100];
+
+    mkfifo("filepipe", 0666);
+
+    printf("Enter message: ");
+    fgets(buffer, 100, stdin);
+
+    res = open("filepipe", O_WRONLY);
+    if (res == -1) {
+        perror("open");
+        exit(1);
+    }
+
+    write(res, buffer, strlen(buffer) + 1);
+
+    close(res);
+
+    return 0;
+}
+
+
+
+READ AND WRITE SHARED MEMORY:
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/shm.h>
+#include <sys/wait.h>
+
+int main() {
+    int *ptr;
+    int shmid = shmget(1234, 10 * sizeof(int), 0666 | IPC_CREAT);
+    ptr = (int *)shmat(shmid, NULL, 0);
+
+    // PARENT writes BEFORE fork
+    printf("Enter 5 numbers: ");
+    for(int i = 0; i < 5; i++) {
+        scanf("%d", &ptr[i]);
+    }
+
+    pid_t pid = fork();
+    if(pid == 0) {  // CHILD
+        int sum = 0;
+        for(int i = 0; i < 5; i++) {
+            sum += ptr[i];
+        }
+        printf("\nThe sum is: %d\n", sum);
+        shmdt(ptr);
+        exit(0);
+    } else {  // PARENT
+        wait(NULL);  // wait for child
+        shmdt(ptr);
+        shmctl(shmid, IPC_RMID, NULL);  // delete shared memory
+    }
+
+    return 0;
+}
+
+
+
+
+#!/bin/bash
+
+# Ask user for directory
+read -p "Enter directory path: " dir
+
+# Expand ~ if typed
+dir="${dir/#\~/$HOME}"
+
+# Check if directory exists
+if [[ ! -d "$dir" ]]; then
+    echo "Directory does not exist!"
+    exit 1
+fi
+
+# Counter for deleted folders
+count=0
+
+# Loop through all subfolders
+for folder in "$dir"/*/; do
+    # Make sure it is a directory
+    if [[ -d "$folder" ]]; then
+        # Check if empty
+        if [[ -z "$(ls -A "$folder")" ]]; then
+            echo "Deleting empty folder: $folder"
+            rmdir "$folder"
+            ((count++))
+        fi
+    fi
+done
+
+echo "Total empty folders deleted: $count"
+
+
+
+
+#!/bin/bash
+
+# Ask for directory
+read -p "Enter directory path to clean: " search
+
+# Expand ~ if user typed it
+search="${search/#\~/$HOME}"
+
+# Check if directory exists
+if [[ ! -d "$search" ]]; then
+    echo "Directory does not exist!"
+    exit 1
+fi
+
+count=0
+
+# Loop through all files in the directory
+for file in "$search"/*; do
+    if [[ -f "$file" && ( "$file" == *.log || "$file" == *.tmp || "$file" == *.bak ) ]]; then
+        echo "File: $file"
+        read -p "Do you want to delete this file? (y/n): " ans
+        if [[ "$ans" == [Yy]* ]]; then
+            rm "$file"
+            echo "Deleted $file"
+            ((count++))
+        else
+            echo "Skipped $file"
+        fi
+    fi
+done
+
+echo "Total files deleted: $count"
+
+# List remaining files
+echo "Remaining files in directory:"
+for file in "$search"/*; do
+    if [[ -f "$file" ]]; then
+        echo "$file"
+    fi
+done
+
+
+#!/bin/bash
+
+# 1. Take filename as input
+read -p "Enter filename to save logged-in users: " filename
+
+# 2 & 3. Add date and logged-in users directly into the file
+{
+    date "+%Y-%m-%d %H:%M:%S"
+    who
+} > "$filename"
+
+# 4. Display the saved information
+cat "$filename"
+
+
+while true; do
+    echo ""
+    echo "===== Process Management Menu ====="
+    echo "1. View all running processes"
+    echo "2. Search for a process by name"
+    echo "3. Kill a process by PID"
+    echo "4. Check system resource usage (CPU & Memory)"
+    echo "5. Exit"
+    read -p "Enter your choice [1-5]: " choice
+
+    case $choice in
+        1) view_processes ;;
+        2) search_process ;;
+        3) kill_process ;;
+        4) check_resources ;;
+        5) echo "Exiting..."; exit 0 ;;
+        *) echo "Invalid choice! Please enter 1-5." ;;
+    esac
+done
+
+
+
+
+echo "text" > file.txt    # overwrite
+echo "text" >> file.txt   # append
+cat file.txt               # view content
+
+
+sort file.txt
+sort -t'|' -k2,2 file.txt   # sort by column 2 with '|' separator
+wc -l file.txt               # count lines
+nl file.txt                  # number lines
+
+
+
+for file in /path/*; do
+    if [[ -f "$file" && ( "$file" == *.log || "$file" == *.tmp || "$file" == *.bak ) ]]; then
+        read -p "Delete $file? (y/n): " ans
+        [[ $ans == [Yy]* ]] && rm "$file"
+    fi
+done
+
+count=$(ls -1 | wc -l)   # store output in variable
+echo "Files: $count"
+
+
+file="example.txt"
+
+if [[ -s "$file" ]]; then
+    echo "File is NOT empty"
+else
+    echo "File is empty"
+fi
+
+
+Reading a single line
+read line
+echo "$line"
+
+👉 Reads one line from user input
+
+From a file (first line only)
+read -r line < file.txt
+echo "$line"
+
+3️ Writing a single line
+echo "Hello World" > file.txt
+> → overwrite file
+
+4️ Appending a single line
+echo "New line" >> file.txt
+>> → append (don’t delete old content)
+
+ 5 Writing multiple lines
+Method 1 (simple)
+{
+    echo "Line 1"
+    echo "Line 2"
+    echo "Line 3"
+} > file.txt
+
+
+
+
+
+
+
